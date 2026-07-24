@@ -5,7 +5,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/hls-proxy/:path*",
-        destination: "http://media.drvrushali.com/:path*",
+        destination: "https://video.drvrushali.com/:path*",
+      },
+    ];
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/category/:path*",
+        destination: "/",
+        permanent: true, // 301 redirect
       },
     ];
   },
