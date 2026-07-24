@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true, 
       },
+      {
+        source: "/publications/:path*",
+        destination: "/",
+        permanent: true, 
+      },
     ];
   },
 };
