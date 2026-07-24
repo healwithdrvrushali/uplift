@@ -15,7 +15,12 @@ const nextConfig: NextConfig = {
       {
         source: "/category/:path*",
         destination: "/",
-        permanent: true, // 301 redirect
+        permanent: true, 
+      },
+      {
+        source: "/blogs/:path*",
+        destination: "/",
+        permanent: true, 
       },
     ];
   },
