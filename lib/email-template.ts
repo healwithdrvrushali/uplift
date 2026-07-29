@@ -82,7 +82,7 @@ ${quoteSection}
 <tr><td align="center" style="padding: 34px 44px 44px 44px;" class="fluid-padding">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td align="center" style="border-radius:28px; background:linear-gradient(90deg,#d9b355,#c48f2e);">
-<a href="https://www.drvrushali.com/vsl" target="_blank" style="display:inline-block; padding:15px 36px; font-family:'Poppins',Arial,sans-serif; font-size:14px; font-weight:600; letter-spacing:0.5px; color:#ffffff; text-decoration:none;">
+<a href="https://www.drvrushali.com/optin" target="_blank" style="display:inline-block; padding:15px 36px; font-family:'Poppins',Arial,sans-serif; font-size:14px; font-weight:600; letter-spacing:0.5px; color:#ffffff; text-decoration:none;">
 Book Your Clarity Call →</a>
 </td></tr></table></td></tr>
 
