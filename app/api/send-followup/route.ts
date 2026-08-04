@@ -61,7 +61,7 @@ function buildFollowupEmailTemplate(
             </p>
 
             <p>
-              In light of our conversation regarding <strong>${discussionTopic}</strong>, I would like to stay in closer touch and explore potential collaboration opportunities between our companies that can complement each other's strengths.
+              In light of our conversation regarding , I would like to stay in closer touch and explore potential collaboration opportunities between our companies that can complement each other's strengths.
             </p>
 
             <p>
