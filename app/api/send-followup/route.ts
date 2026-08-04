@@ -10,12 +10,12 @@ interface FollowupPayload {
   designation: string;
   regards_name: string;
   mobile: string;
-  discussion_topic: string;
+  organization_name: string;
 }
 
 function buildFollowupEmailTemplate(
   recipientName: string,
-  discussionTopic: string,
+  organizationName: string,
   regardsName: string,
   mobile: string
 ): string {
@@ -23,7 +23,7 @@ function buildFollowupEmailTemplate(
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Follow-up Email</title>
+  <title>Thank You for Your Time</title>
 </head>
 <body style="margin:0; padding:20px; background-color:#f4f4f4; font-family:Arial, Helvetica, sans-serif;">
 
@@ -49,27 +49,23 @@ function buildFollowupEmailTemplate(
             </p>
 
             <p>
-              It was an absolute pleasure talking with you.
+              Thank you for taking the time to meet with our representative today. It was a pleasure connecting with you and learning more about <strong>${organizationName}</strong>.
             </p>
 
             <p>
-              I would like to extend my sincere gratitude for taking the time to catch up and share updates on your work. It is truly inspiring to witness your growth and achievements within your company over the years.
+              At Happiness Holistic Clinic, we conduct engaging workshops and well-being programs that help individuals build emotional resilience, manage stress, and improve overall mental wellness.
             </p>
 
             <p>
-              Our discussion has sparked my enthusiasm for the possibility of strengthening our association. I believe the synergy between our businesses is strong, and I am eager to explore opportunities where we can work together to create mutual success.
+              As discussed, I have attached the profile for your reference. I am sure we get the opportunity to collaborate and create a meaningful impact together.
             </p>
 
             <p>
-              In light of our conversation regarding , I would like to stay in closer touch and explore potential collaboration opportunities between our companies that can complement each other's strengths.
-            </p>
-
-            <p>
-              Once again, thank you for providing me with the opportunity to connect with you.
+              Looking forward to staying connected.
             </p>
 
             <p style="margin-bottom:0;">
-              <strong>Regards,</strong><br><br>
+              <strong>Warm Regards,</strong><br><br>
 
               <strong>${regardsName}</strong><br>
               <span style="color:#555555;">${mobile}</span>
@@ -141,45 +137,41 @@ export async function POST(request: NextRequest) {
     // Build HTML email
     const htmlBody = buildFollowupEmailTemplate(
       payload.recipient_name,
-      payload.discussion_topic || "wellness and personal growth",
+      payload.organization_name || "your organization",
       payload.regards_name || "Dr. Vrushali",
       payload.mobile || ""
     );
 
-    // Get PDF attachment - fetch from public URL since filesystem access
-// doesn't work in serverless environments
-const appUrl = process.env.APP_URL || "https://www.drvrushali.com";
-const pdfUrl = `${appUrl}/drvrushali.pdf`;
+    // Get PDF attachment
+    const appUrl = process.env.APP_URL || "https://www.drvrushali.com";
+    const pdfUrl = `${appUrl}/drvrushali.pdf`;
 
-let attachments: { filename: string; content?: Buffer; path?: string }[] = [];
+    let attachments: { filename: string; content?: Buffer; path?: string }[] = [];
 
-try {
-  // Try local file first (works in non-serverless environments)
-  const pdfPath = path.join(process.cwd(), "public", "drvrushali.pdf");
-  if (fs.existsSync(pdfPath)) {
-    attachments.push({
-      filename: "drvrushali.pdf",
-      path: pdfPath,
-    });
-    console.log("PDF attached from local path");
-  } else {
-    // Fetch PDF from public URL (for serverless/Vercel)
-    const pdfResponse = await fetch(pdfUrl);
-    if (pdfResponse.ok) {
-      const pdfBuffer = Buffer.from(await pdfResponse.arrayBuffer());
-      attachments.push({
-        filename: "drvrushali.pdf",
-        content: pdfBuffer,
-      });
-      console.log("PDF attached from URL");
-    } else {
-      console.warn("PDF not found at URL:", pdfUrl, "Status:", pdfResponse.status);
+    try {
+      const pdfPath = path.join(process.cwd(), "public", "drvrushali.pdf");
+      if (fs.existsSync(pdfPath)) {
+        attachments.push({
+          filename: "drvrushali.pdf",
+          path: pdfPath,
+        });
+        console.log("PDF attached from local path");
+      } else {
+        const pdfResponse = await fetch(pdfUrl);
+        if (pdfResponse.ok) {
+          const pdfBuffer = Buffer.from(await pdfResponse.arrayBuffer());
+          attachments.push({
+            filename: "drvrushali.pdf",
+            content: pdfBuffer,
+          });
+          console.log("PDF attached from URL");
+        } else {
+          console.warn("PDF not found at URL:", pdfUrl, "Status:", pdfResponse.status);
+        }
+      }
+    } catch (pdfError) {
+      console.error("Error loading PDF:", pdfError);
     }
-  }
-} catch (pdfError) {
-  console.error("Error loading PDF:", pdfError);
-}
-
 
     // Send email
     try {
