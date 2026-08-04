@@ -310,7 +310,7 @@ export default function ThankYouPage() {
                 <path d="M16 17H8" />
                 <path d="M10 9H8" />
               </svg>
-              Personalize Your Clarity Call
+             Click Here To Personalize Your Clarity Call
             </a>
           </div>
 
