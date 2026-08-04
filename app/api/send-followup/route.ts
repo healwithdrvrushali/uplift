@@ -146,19 +146,40 @@ export async function POST(request: NextRequest) {
       payload.mobile || ""
     );
 
-    // Get PDF attachment path
-    const pdfPath = path.join(process.cwd(), "public", "drvrushali.pdf");
-    
-    // Check if PDF exists
-    const attachments: { filename: string; path: string }[] = [];
-    if (fs.existsSync(pdfPath)) {
+    // Get PDF attachment - fetch from public URL since filesystem access
+// doesn't work in serverless environments
+const appUrl = process.env.APP_URL || "https://www.drvrushali.com";
+const pdfUrl = `${appUrl}/drvrushali.pdf`;
+
+let attachments: { filename: string; content?: Buffer; path?: string }[] = [];
+
+try {
+  // Try local file first (works in non-serverless environments)
+  const pdfPath = path.join(process.cwd(), "public", "drvrushali.pdf");
+  if (fs.existsSync(pdfPath)) {
+    attachments.push({
+      filename: "drvrushali.pdf",
+      path: pdfPath,
+    });
+    console.log("PDF attached from local path");
+  } else {
+    // Fetch PDF from public URL (for serverless/Vercel)
+    const pdfResponse = await fetch(pdfUrl);
+    if (pdfResponse.ok) {
+      const pdfBuffer = Buffer.from(await pdfResponse.arrayBuffer());
       attachments.push({
         filename: "drvrushali.pdf",
-        path: pdfPath,
+        content: pdfBuffer,
       });
+      console.log("PDF attached from URL");
     } else {
-      console.warn("PDF file not found at:", pdfPath);
+      console.warn("PDF not found at URL:", pdfUrl, "Status:", pdfResponse.status);
     }
+  }
+} catch (pdfError) {
+  console.error("Error loading PDF:", pdfError);
+}
+
 
     // Send email
     try {
