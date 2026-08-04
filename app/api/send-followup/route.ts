@@ -33,12 +33,7 @@ function buildFollowupEmailTemplate(
 
       <table width="650" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border:1px solid #dddddd; border-radius:8px;">
 
-        <!-- Header -->
-        <tr>
-          <td style="background:#0B5ED7; color:#ffffff; padding:20px; text-align:center; font-size:24px; font-weight:bold;">
-            Thank You for Your Time
-          </td>
-        </tr>
+        
 
         <!-- Body -->
         <tr>
