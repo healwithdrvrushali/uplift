@@ -72,7 +72,7 @@ function buildFollowupEmailTemplate(
               <strong>Regards,</strong><br><br>
 
               <strong>${regardsName}</strong><br>
-              <span style="color:#555555;">Mobile: ${mobile}</span>
+              <span style="color:#555555;">${mobile}</span>
             </p>
 
           </td>
