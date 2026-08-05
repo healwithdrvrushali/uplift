@@ -244,7 +244,7 @@ export default function DashboardPage() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("thisWeek");
 
   const GOOGLE_SHEET_URL =
-    "https://script.google.com/macros/s/AKfycbwi1UzPeYVoOvOaqwr9ghyj1DM104PXlX-TeyE0WarVMZ66EDOc4lmy3QhWyd-CzSDy1w/exec";
+    "https://script.google.com/macros/s/AKfycbwxpW_GAnB0p9SyBpWmIw46r3_yt_xYLQFv5pH2X3r65TGiT-ILWHUHbp71nQIs9nAuMg/exec";
 
   const isConfigured = !GOOGLE_SHEET_URL.includes("YOUR_GOOGLE_SCRIPT_ID");
 
