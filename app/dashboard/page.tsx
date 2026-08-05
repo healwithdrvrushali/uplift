@@ -92,18 +92,18 @@ function LineChart({ data, title }: { data: { label: string; value: number }[]; 
   const areaD = pathD + ` L ${points[points.length - 1].x} 100 L ${points[0].x} 100 Z`;
 
   return (
-    <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/40 p-5 shadow-lg">
-      <h3 className="text-[#4a2c6a] font-bold text-sm mb-4">{title}</h3>
+    <div className="bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-sm">
+      <h3 className="text-[#1e293b] font-bold text-sm mb-4">{title}</h3>
       <div className={`transition-all duration-700 ${animated ? "opacity-100" : "opacity-0"}`}>
         <svg width="100%" height="120" viewBox="0 0 300 120" preserveAspectRatio="none">
           {[0, 1, 2, 3].map((i) => (
-            <line key={i} x1="10" y1={10 + i * 26.6} x2="290" y2={10 + i * 26.6} stroke="#e8d8f0" strokeWidth="0.5" />
+            <line key={i} x1="10" y1={10 + i * 26.6} x2="290" y2={10 + i * 26.6} stroke="#e2e8f0" strokeWidth="0.5" />
           ))}
           <path d={areaD} fill="url(#areaGradient)" opacity="0.3" />
           <path
             d={pathD}
             fill="none"
-            stroke="#e85d75"
+            stroke="#0d9488"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -114,17 +114,17 @@ function LineChart({ data, title }: { data: { label: string; value: number }[]; 
             }}
           />
           {points.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r="4" fill="#4a2c6a" stroke="white" strokeWidth="2" />
+            <circle key={i} cx={p.x} cy={p.y} r="4" fill="#1e293b" stroke="white" strokeWidth="2" />
           ))}
           {data.map((d, i) => (
-            <text key={i} x={points[i].x} y="115" textAnchor="middle" fontSize="8" fill="#9b7bb8">
+            <text key={i} x={points[i].x} y="115" textAnchor="middle" fontSize="8" fill="#64748b">
               {d.label}
             </text>
           ))}
           <defs>
             <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e85d75" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#e85d75" stopOpacity="0" />
+              <stop offset="0%" stopColor="#0d9488" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#0d9488" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -143,16 +143,16 @@ function DayBarChart({ data, title }: { data: { label: string; value: number }[]
     return () => clearTimeout(timer);
   }, [data]);
 
-  const barColors = ["#f472b6", "#a78bfa", "#60a5fa", "#34d399", "#fbbf24", "#fb923c", "#e85d75"];
+  const barColors = ["#0d9488", "#14b8a6", "#0f766e", "#115e59", "#0d9488", "#14b8a6", "#0f766e"];
 
   return (
-    <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/40 p-5 shadow-lg">
-      <h3 className="text-[#4a2c6a] font-bold text-sm mb-4">{title}</h3>
+    <div className="bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-sm">
+      <h3 className="text-[#1e293b] font-bold text-sm mb-4">{title}</h3>
       <div className="flex items-end gap-3 h-44">
         {data.map((item, i) => (
           <div key={i} className="flex-1 flex flex-col items-center gap-1.5">
             <span
-              className="text-xs font-bold text-[#4a2c6a] transition-all duration-700"
+              className="text-xs font-bold text-[#1e293b] transition-all duration-700"
               style={{
                 opacity: animated ? 1 : 0,
                 transitionDelay: `${i * 80 + 600}ms`,
@@ -177,7 +177,7 @@ function DayBarChart({ data, title }: { data: { label: string; value: number }[]
                 />
               </div>
             </div>
-            <span className="text-[9px] text-[#9b7bb8] font-medium truncate w-full text-center">
+            <span className="text-[9px] text-[#64748b] font-medium truncate w-full text-center">
               {item.label}
             </span>
           </div>
@@ -217,11 +217,11 @@ function StatCard({
   }, [value]);
 
   return (
-    <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/40 p-5 shadow-lg hover:shadow-xl hover:bg-white/80 transition-all duration-300 group">
+    <div className="bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[#9b7bb8] text-xs font-medium mb-1">{label}</p>
-          <p className="text-2xl font-bold text-[#4a2c6a]">
+          <p className="text-[#64748b] text-xs font-medium mb-1">{label}</p>
+          <p className="text-2xl font-bold text-[#1e293b]">
             {displayValue}
             {suffix || ""}
           </p>
@@ -352,61 +352,21 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-      {/* Vibrant happy background */}
+      {/* Clean dashboard background */}
       <div
         className="fixed inset-0"
         style={{
-          background: "linear-gradient(135deg, #fce4ec 0%, #f3e5f5 20%, #e8eaf6 40%, #e0f7fa 60%, #fff9c4 80%, #fce4ec 100%)",
+          background: "#f8fafc",
         }}
       />
 
-      {/* Animated floating shapes */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl animate-pulse"
-          style={{ background: "radial-gradient(circle, #f472b6, transparent 70%)" }}
-        />
-        <div
-          className="absolute top-1/4 -right-20 w-[400px] h-[400px] rounded-full opacity-20 blur-3xl animate-pulse"
-          style={{ background: "radial-gradient(circle, #a78bfa, transparent 70%)", animationDelay: "1s" }}
-        />
-        <div
-          className="absolute -bottom-20 left-1/4 w-[450px] h-[450px] rounded-full opacity-20 blur-3xl animate-pulse"
-          style={{ background: "radial-gradient(circle, #60a5fa, transparent 70%)", animationDelay: "2s" }}
-        />
-        <div
-          className="absolute top-2/3 right-1/3 w-[350px] h-[350px] rounded-full opacity-20 blur-3xl animate-pulse"
-          style={{ background: "radial-gradient(circle, #fbbf24, transparent 70%)", animationDelay: "3s" }}
-        />
-        <div
-          className="absolute top-10 left-1/2 w-[300px] h-[300px] rounded-full opacity-15 blur-3xl animate-pulse"
-          style={{ background: "radial-gradient(circle, #34d399, transparent 70%)", animationDelay: "1.5s" }}
-        />
-
-        {/* Floating confetti dots */}
-        <div className="absolute top-[10%] left-[15%] w-3 h-3 rounded-full bg-pink-400/30 animate-bounce" style={{ animationDelay: "0s", animationDuration: "3s" }} />
-        <div className="absolute top-[20%] right-[20%] w-2 h-2 rounded-full bg-purple-400/30 animate-bounce" style={{ animationDelay: "0.5s", animationDuration: "2.5s" }} />
-        <div className="absolute top-[50%] left-[8%] w-2.5 h-2.5 rounded-full bg-blue-400/30 animate-bounce" style={{ animationDelay: "1s", animationDuration: "3.5s" }} />
-        <div className="absolute top-[70%] right-[12%] w-3 h-3 rounded-full bg-yellow-400/30 animate-bounce" style={{ animationDelay: "1.5s", animationDuration: "2.8s" }} />
-        <div className="absolute top-[35%] left-[80%] w-2 h-2 rounded-full bg-emerald-400/30 animate-bounce" style={{ animationDelay: "2s", animationDuration: "3.2s" }} />
-        <div className="absolute top-[85%] left-[40%] w-2.5 h-2.5 rounded-full bg-rose-400/30 animate-bounce" style={{ animationDelay: "0.8s", animationDuration: "2.6s" }} />
-      </div>
-
       {/* Header */}
       <header
-        className="relative text-white py-5 px-6 shadow-2xl"
+        className="relative text-white py-5 px-6 shadow-md"
         style={{
-          background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 30%, #ec4899 70%, #f472b6 100%)",
+          background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
         }}
       >
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%" viewBox="0 0 100 80">
-            <pattern id="headerPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="10" cy="10" r="1" fill="white" opacity="0.4" />
-            </pattern>
-            <rect width="100%" height="100%" fill="url(#headerPattern)" />
-          </svg>
-        </div>
         <div className="max-w-7xl mx-auto flex items-center justify-between relative z-10">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -416,16 +376,16 @@ export default function DashboardPage() {
               </svg>
               UPLIFT Dashboard
             </h1>
-            <p className="text-sm opacity-90 mt-0.5">Analytics & Insights ✨</p>
+            <p className="text-sm opacity-80 mt-0.5">Analytics & Insights</p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/25">
-              <div className="w-2 h-2 rounded-full bg-yellow-300 animate-pulse" />
+            <div className="hidden md:flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/15">
+              <div className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
               <span className="text-sm font-medium">Live</span>
             </div>
             <button
               onClick={fetchData}
-              className="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:scale-105 shadow-lg border border-white/25"
+              className="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:scale-105 shadow-md"
             >
               ↻ Refresh
             </button>
@@ -438,20 +398,20 @@ export default function DashboardPage() {
         {/* Setup Banner */}
         {!isConfigured && (
           <div
-            className="rounded-2xl p-4 mb-6 flex items-start gap-3 backdrop-blur-sm"
+            className="rounded-2xl p-4 mb-6 flex items-start gap-3"
             style={{
-              background: "rgba(168,85,247,0.08)",
-              border: "1px solid rgba(168,85,247,0.2)",
+              background: "rgba(13,148,136,0.06)",
+              border: "1px solid rgba(13,148,136,0.2)",
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 16v-4" />
               <path d="M12 8h.01" />
             </svg>
             <div>
-              <p className="text-[#7c3aed] font-semibold text-sm">Demo Mode Active</p>
-              <p className="text-[#9b7bb8] text-xs mt-0.5">
+              <p className="text-[#0f766e] font-semibold text-sm">Demo Mode Active</p>
+              <p className="text-[#64748b] text-xs mt-0.5">
                 Showing sample data. Connect your Google Sheet to see real submissions.
               </p>
             </div>
@@ -466,14 +426,14 @@ export default function DashboardPage() {
               onClick={() => setTimeFilter(f.key)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 flex items-center gap-1.5 ${
                 timeFilter === f.key
-                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/25 scale-105"
-                  : "bg-white/60 backdrop-blur-sm text-[#4a2c6a] border border-white/40 hover:bg-white/80 hover:shadow-md"
+                  ? "bg-[#1e293b] text-white shadow-md scale-105"
+                  : "bg-white text-[#1e293b] border border-[#e2e8f0] hover:bg-[#f1f5f9] hover:shadow-sm"
               }`}
             >
               <span>{f.icon}</span>
               <span>{f.label}</span>
               {timeFilter === f.key && (
-                <span className="ml-1 bg-white/25 px-1.5 py-0.5 rounded-md text-[10px] font-bold">
+                <span className="ml-1 bg-teal-500/30 px-1.5 py-0.5 rounded-md text-[10px] font-bold">
                   {filteredData.length}
                 </span>
               )}
@@ -486,9 +446,9 @@ export default function DashboardPage() {
           <StatCard
             label="Total Leads"
             value={filteredData.length}
-            color="#ec4899"
+            color="#0d9488"
             icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ec4899" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -499,9 +459,9 @@ export default function DashboardPage() {
           <StatCard
             label="Cities Reached"
             value={uniqueCities}
-            color="#a855f7"
+            color="#1e293b"
             icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e293b" strokeWidth="2">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
@@ -510,9 +470,9 @@ export default function DashboardPage() {
           <StatCard
             label="This Week"
             value={filterByTime(data, "thisWeek").length}
-            color="#60a5fa"
+            color="#0d9488"
             icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2">
                 <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
                 <line x1="16" x2="16" y1="2" y2="6" />
                 <line x1="8" x2="8" y1="2" y2="6" />
@@ -524,9 +484,9 @@ export default function DashboardPage() {
             label="Conversion"
             value={78}
             suffix="%"
-            color="#fbbf24"
+            color="#1e293b"
             icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e293b" strokeWidth="2">
                 <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
               </svg>
             }
@@ -540,10 +500,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Data Table */}
-        <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#e2e8f0] shadow-sm overflow-hidden">
           {/* Table Header */}
-          <div className="p-4 border-b border-white/20 flex items-center justify-between">
-            <h3 className="text-[#4a2c6a] font-bold text-sm flex items-center gap-2">
+          <div className="p-4 border-b border-[#e2e8f0] flex items-center justify-between">
+            <h3 className="text-[#1e293b] font-bold text-sm flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
                 <path d="M14 2v6h6" />
@@ -552,7 +512,7 @@ export default function DashboardPage() {
                 <path d="M10 9H8" />
               </svg>
               Submissions
-              <span className="text-[10px] font-normal bg-purple-100/60 text-purple-600 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-normal bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">
                 {filteredData.length} records
               </span>
             </h3>
@@ -561,8 +521,8 @@ export default function DashboardPage() {
           {/* Loading State */}
           {loading && (
             <div className="text-center py-16">
-              <div className="inline-block w-10 h-10 border-4 border-purple-200 border-t-purple-500 rounded-full animate-spin mb-4"></div>
-              <p className="text-[#4a2c6a] font-medium text-sm">Loading...</p>
+              <div className="inline-block w-10 h-10 border-4 border-teal-100 border-t-teal-600 rounded-full animate-spin mb-4"></div>
+              <p className="text-[#1e293b] font-medium text-sm">Loading...</p>
             </div>
           )}
 
@@ -570,7 +530,7 @@ export default function DashboardPage() {
           {error && !loading && (
             <div className="p-6 text-center">
               <p className="text-red-500 text-sm">{error}</p>
-              <button onClick={fetchData} className="mt-3 bg-red-500 text-white px-4 py-2 rounded-lg text-xs">
+              <button onClick={fetchData} className="mt-3 bg-[#1e293b] text-white px-4 py-2 rounded-lg text-xs hover:bg-[#334155] transition-colors">
                 Try Again
               </button>
             </div>
@@ -581,40 +541,40 @@ export default function DashboardPage() {
             <div className="overflow-x-auto">
               {filteredData.length === 0 ? (
                 <div className="text-center py-12">
-                  <p className="text-[#9b7bb8] text-sm">No submissions found for this period.</p>
+                  <p className="text-[#64748b] text-sm">No submissions found for this period.</p>
                 </div>
               ) : (
                 <table className="w-full">
                   <thead>
-                    <tr className="bg-purple-50/50">
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">#</th>
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">Name</th>
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">Email</th>
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">Mobile</th>
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">City</th>
-                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#7c3aed]">Date</th>
+                    <tr className="bg-[#f8fafc]">
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">#</th>
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">Name</th>
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">Email</th>
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">Mobile</th>
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">City</th>
+                      <th className="text-left py-3 px-4 font-semibold text-xs text-[#1e293b]">Date</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredData.map((item, index) => (
-                      <tr key={index} className="border-b border-white/20 hover:bg-purple-50/30 transition-colors">
-                        <td className="py-3 px-4 text-[#4a2c6a] font-medium text-xs">{index + 1}</td>
+                      <tr key={index} className="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+                        <td className="py-3 px-4 text-[#1e293b] font-medium text-xs">{index + 1}</td>
                         <td className="py-3 px-4 text-xs">
                           <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white text-[10px] font-bold">
+                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center text-white text-[10px] font-bold">
                               {item.name.charAt(0).toUpperCase()}
                             </div>
-                            <span className="text-[#4a2c6a] font-medium">{item.name}</span>
+                            <span className="text-[#1e293b] font-medium">{item.name}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-[#9b7bb8] text-xs">{item.email}</td>
-                        <td className="py-3 px-4 text-[#4a2c6a] text-xs">{item.mobile}</td>
+                        <td className="py-3 px-4 text-[#64748b] text-xs">{item.email}</td>
+                        <td className="py-3 px-4 text-[#1e293b] text-xs">{item.mobile}</td>
                         <td className="py-3 px-4 text-xs">
-                          <span className="bg-purple-100/60 text-purple-700 px-2.5 py-1 rounded-full text-[10px] font-semibold">
+                          <span className="bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full text-[10px] font-semibold">
                             {item.city}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-[#9b7bb8] text-xs">{formatDate(item.timestamp)}</td>
+                        <td className="py-3 px-4 text-[#64748b] text-xs">{formatDate(item.timestamp)}</td>
                       </tr>
                     ))}
                   </tbody>
