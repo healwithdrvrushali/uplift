@@ -244,9 +244,10 @@ export default function DashboardPage() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("thisWeek");
 
   const GOOGLE_SHEET_URL =
-    "https://script.google.com/macros/s/AKfycbwxpW_GAnB0p9SyBpWmIw46r3_yt_xYLQFv5pH2X3r65TGiT-ILWHUHbp71nQIs9nAuMg/exec";
+"https://script.google.com/macros/s/AKfycbwxpW_GAnB0p9SyBpWmIw46r3_yt_xYLQFv5pH2X3r65TGiT-ILWHUHbp71nQIs9nAuMg/exec";
 
-  const isConfigured = !GOOGLE_SHEET_URL.includes("YOUR_GOOGLE_SCRIPT_ID");
+  const isConfigured = !GOOGLE_SHEET_URL.includes("https://script.google.com/macros/s/AKfycbwxpW_GAnB0p9SyBpWmIw46r3_yt_xYLQFv5pH2X3r65TGiT-ILWHUHbp71nQIs9nAuMg/exec";
+);
 
   const DEMO_DATA: FormData[] = [
     { name: "Rahul Sharma", email: "rahul@example.com", mobile: "+91 98765 43210", city: "Mumbai", timestamp: "2025-06-28T10:30:00.000Z" },
