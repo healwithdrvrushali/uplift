@@ -60,14 +60,19 @@ function buildFollowupEmailTemplate(
             </p>
 
             <p style="margin-bottom:0;">
-              <strong>Warm Regards,</strong><br><br>
+  <strong>Warm Regards,</strong><br><br>
 
-              <strong>${regardsName}</strong><br>
-              <span style="color:#555555;">${mobile}</span><br>
-              <span style="color:#555555;">Dr. Vrushali Saraswat's</span><br>
-              <span style="color:#555555;">Happiness Holistic Clinic</span><br>
-              <span style="color:#555555;">www.drvrushali.com</span><br>
-            </p>
+  <strong>${regardsName}</strong><br>
+  <span style="color:#555555;">${mobile}</span><br>
+  <span style="color:#555555;">Dr. Vrushali Saraswat's</span><br>
+  <span style="color:#555555;">Happiness Holistic Clinic</span><br>
+  <a href="https://www.drvrushali.com"
+     style="color:#555555; text-decoration:none;"
+     target="_blank"
+     rel="noopener noreferrer">
+    www.drvrushali.com
+  </a><br>
+</p>
 
           </td>
         </tr>
