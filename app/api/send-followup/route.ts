@@ -67,7 +67,7 @@ function buildFollowupEmailTemplate(
   <span style="color:#555555;">Dr. Vrushali Saraswat's</span><br>
   <span style="color:#555555;">Happiness Holistic Clinic</span><br>
   <a href="https://www.drvrushali.com"
-     style="color:#555555; text-decoration:none;"
+     style="color:#0000FF; text-decoration:none;"
      target="_blank"
      rel="noopener noreferrer">
     www.drvrushali.com
