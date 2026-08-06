@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs";
 
 // Every follow-up email is copied to this address for internal record keeping.
-const CC_EMAIL = "dr.vrushalihhc@gmail.com";
+const CC_EMAIL = "yogesh.happinessholistic@gmail.com";
 
 interface FollowupPayload {
   api_secret: string;
