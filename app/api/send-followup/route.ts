@@ -3,6 +3,9 @@ import nodemailer from "nodemailer";
 import path from "path";
 import fs from "fs";
 
+// Every follow-up email is copied to this address for internal record keeping.
+const CC_EMAIL = "dr.vrushalihhc@gmail.com";
+
 interface FollowupPayload {
   api_secret: string;
   recipient_email: string;
@@ -176,11 +179,18 @@ export async function POST(request: NextRequest) {
       console.error("Error loading PDF:", pdfError);
     }
 
+    // Skip the CC when the recipient is already that address, otherwise the
+    // same mailbox receives the message twice.
+    const recipient = payload.recipient_email.trim();
+    const ccList =
+      recipient.toLowerCase() === CC_EMAIL.toLowerCase() ? [] : [CC_EMAIL];
+
     // Send email
     try {
       await transporter.sendMail({
         from: `"Dr. Vrushali" <${process.env.SMTP_USER}>`,
-        to: payload.recipient_email,
+        to: recipient,
+        cc: ccList,
         subject: "Thank You for Your Time",
         html: htmlBody,
         attachments: attachments,
@@ -188,8 +198,9 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         status: "success",
-        message: `Email sent successfully to ${payload.recipient_email}`,
-        recipient: payload.recipient_email,
+        message: `Email sent successfully to ${recipient}`,
+        recipient: recipient,
+        cc: ccList,
         has_attachment: attachments.length > 0,
       });
     } catch (emailError: unknown) {
@@ -199,7 +210,7 @@ export async function POST(request: NextRequest) {
         {
           status: "error",
           message: `Failed to send email: ${errorMessage}`,
-          recipient: payload.recipient_email,
+          recipient: recipient,
         },
         { status: 500 }
       );
