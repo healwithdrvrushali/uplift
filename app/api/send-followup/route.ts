@@ -63,7 +63,10 @@ function buildFollowupEmailTemplate(
               <strong>Warm Regards,</strong><br><br>
 
               <strong>${regardsName}</strong><br>
-              <span style="color:#555555;">${mobile}</span>
+              <span style="color:#555555;">${mobile}</span><br>
+              <span style="color:#555555;">Dr. Vrushali Saraswat's</span><br>
+              <span style="color:#555555;">Happiness Holistic Clinic</span><br>
+              <span style="color:#555555;">www.drvrushali.com</span><br>
             </p>
 
           </td>
