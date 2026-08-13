@@ -310,7 +310,7 @@ function buildBeyondCgpaEmail(template: TemplateKey, ctx: TemplateContext): stri
             </p>
 
             <p>
-              As discussed with <strong>${escapeHtml(ctx.regardsName)}</strong>, I would be delighted to bring Beyond CGPA to <strong>${escapeHtml(ctx.organizationName)}</strong>.
+              As discussed with <strong>${escapeHtml(ctx.regardsName)}</strong>, I would be delighted to bring Beyond CGPA to to your institution.
             </p>
 
             <p>
@@ -391,7 +391,7 @@ ${bulletList([
             </p>
 
             <p>
-              I would be delighted to bring this experience to <strong>${escapeHtml(ctx.organizationName)}</strong> and explore how we can make it meaningful for your participants.
+              I would be delighted to bring this experience to your organisation and explore how we can make it meaningful for your participants.
             </p>
 
 ${buildSignature(template, ctx)}`;
@@ -452,7 +452,7 @@ ${bulletList([
             </p>
 
             <p>
-              I would be delighted to explore bringing Happiness Reset to <strong>${escapeHtml(ctx.organizationName)}</strong>.
+              I would be delighted to explore bringing Happiness Reset to to your organisation.
             </p>
 
 ${buildSignature(template, ctx)}`;
@@ -518,7 +518,8 @@ ${bulletList([
             </p>
 
             <p>
-              I would be delighted to bring SRIJAN to <strong>${escapeHtml(ctx.organizationName)}</strong>.
+              I would be delighted to bring SRIJAN to to your school.
+
             </p>
 
 ${buildSignature(template, ctx)}`;
