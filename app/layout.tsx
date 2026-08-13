@@ -17,6 +17,22 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-FF2YB3SFVS"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-FF2YB3SFVS');
+          `}
+        </Script>
+
         {/* Meta Pixel Code */}
         <Script id="meta-pixel" strategy="afterInteractive">
           {`
@@ -32,15 +48,7 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
-        <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FF2YB3SFVS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-FF2YB3SFVS');
-</script>
         <noscript>
           <img
             height="1"
@@ -50,12 +58,17 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
+
         {/* End Meta Pixel Code */}
 
         {/* Microsoft Clarity - only loads on www.drvrushali.com */}
         <ClarityScript />
+
       </head>
-      <body className="min-h-screen antialiased">{children}</body>
+
+      <body className="min-h-screen antialiased">
+        {children}
+      </body>
     </html>
   );
 }
