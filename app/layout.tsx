@@ -32,6 +32,15 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
+        <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FF2YB3SFVS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FF2YB3SFVS');
+</script>
         <noscript>
           <img
             height="1"
