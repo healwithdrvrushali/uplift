@@ -73,31 +73,31 @@ const TEMPLATE_SUBJECT: Record<TemplateKey, string> = {
 const TEMPLATE_SIGNATURE_LINES: Record<TemplateKey, string[]> = {
   THANK_YOU: [
     "Happiness Strategist",
-    "Author of Uplift",
+    "Author of \"Uplift\"",
     "Founder, Happiness Holistic Clinic",
     "Stay Happy, Stay Healthy",
   ],
   BEYOND_CGPA: [
     "Happiness Strategist",
-    "Author of Uplift",
+    "Author of \"Uplift\"",
     "Founder, Happiness Holistic Clinic",
     "Stay Happy, Stay Healthy",
   ],
   LBD: [
     "Happiness Strategist",
-    "Author of Uplift",
+    "Author of \"Uplift\"",
     "Founder, Happiness Holistic Clinic",
     "Stay Happy, Stay Healthy",
   ],
   HR: [
     "Happiness Strategist",
-    "Author of Uplift",
+    "Author of \"Uplift\"",
     "Founder, Happiness Holistic Clinic",
     "Stay Happy, Stay Healthy",
   ],
   SRIJAN: [
     "Holistic Happiness Coach",
-    "Author of Uplift",
+    "Author of \"Uplift\"",
     "Founder, Happiness Holistic Clinic",
     "Stay Happy, Stay Healthy",
   ],
