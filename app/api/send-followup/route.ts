@@ -300,7 +300,9 @@ function buildBeyondCgpaEmail(template: TemplateKey, ctx: TemplateContext): stri
   const body = `            <p style="margin-top:0;">
               Dear <strong>${escapeHtml(ctx.recipientName)}</strong>,
             </p>
-
+            <p>
+            Thank you for taking the time to meet with our representative today. It was a pleasure connecting with you and learning more about <strong>${escapeHtml(ctx.organizationName)}</strong>.
+            </p>
             <p>
               A CGPA can measure academic performance. But can it measure confidence, resilience, clarity, or readiness for life?
             </p>
@@ -359,7 +361,9 @@ function buildLifeByDesignEmail(template: TemplateKey, ctx: TemplateContext): st
   const body = `            <p style="margin-top:0;">
               Dear <strong>${escapeHtml(ctx.recipientName)}</strong>,
             </p>
-
+             <p>
+            Thank you for taking the time to meet with our representative today. It was a pleasure connecting with you and learning more about <strong>${escapeHtml(ctx.organizationName)}</strong>.
+            </p>
             <p>
               Most of us spend years building a life, but rarely stop to ask whether it is the life we consciously chose.
             </p>
@@ -408,7 +412,9 @@ function buildHappinessResetEmail(template: TemplateKey, ctx: TemplateContext): 
   const body = `            <p style="margin-top:0;">
               Dear <strong>${escapeHtml(ctx.recipientName)}</strong>,
             </p>
-
+             <p>
+            Thank you for taking the time to meet with our representative today. It was a pleasure connecting with you and learning more about <strong>${escapeHtml(ctx.organizationName)}</strong>.
+            </p>
             <p>
               Your people may still be showing up. But are they showing up at their best?
             </p>
@@ -469,7 +475,9 @@ function buildSrijanEmail(template: TemplateKey, ctx: TemplateContext): string {
   const body = `            <p style="margin-top:0;">
               Dear <strong>${escapeHtml(ctx.recipientName)}</strong>,
             </p>
-
+             <p>
+            Thank you for taking the time to meet with our representative today. It was a pleasure connecting with you and learning more about <strong>${escapeHtml(ctx.organizationName)}</strong>.
+            </p>
             <p>
               Adolescence doesn't come with a manual.
             </p>
