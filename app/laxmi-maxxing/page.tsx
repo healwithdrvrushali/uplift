@@ -1,6 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import styles from "./laxmi-maxxing.module.css";
+import {
+  DEFAULT_PROGRAM_DATES,
+  formatDayMonth,
+  type ProgramDates,
+} from "@/lib/program-date-utils";
 
 const cn = (...names: string[]) => names.map((name) => styles[name] ?? "").join(" ");
 
@@ -11,8 +17,62 @@ const TESTIMONIAL_VIDEO_LINKS = [
   "TESTIMONIAL_VIDEO_URL_2",
 ];
 
+const INCLUSIONS = [
+  {
+    num: "01",
+    title: "Live sessions",
+    description: "Join guided live sessions to reset your money mindset.",
+  },
+  {
+    num: "02",
+    title: "Replay on request",
+    description: "Miss a session? Get the replay whenever you request it.",
+  },
+  {
+    num: "03",
+    title: "Gratitude treasure box",
+    description: "A curated set of gratitude practices to keep you anchored.",
+  },
+  {
+    num: "04",
+    title: "Strong grateful community",
+    description: "Grow alongside a supportive community of like-minded people.",
+  },
+];
+
 export default function LaxmiMaxxingPage() {
   const year = new Date().getFullYear();
+  const [dates, setDates] = useState<ProgramDates>(DEFAULT_PROGRAM_DATES.laxmiMaxxing);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch("/api/program-dates", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { laxmiMaxxing?: Partial<ProgramDates> } | null) => {
+        if (cancelled || !data?.laxmiMaxxing) return;
+        setDates({
+          eventDate:
+            data.laxmiMaxxing.eventDate || DEFAULT_PROGRAM_DATES.laxmiMaxxing.eventDate,
+          registrationCloseDate:
+            data.laxmiMaxxing.registrationCloseDate ||
+            DEFAULT_PROGRAM_DATES.laxmiMaxxing.registrationCloseDate,
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const batchStart = formatDayMonth(
+    dates.eventDate || DEFAULT_PROGRAM_DATES.laxmiMaxxing.eventDate
+  );
+  const registrationClose = formatDayMonth(
+    dates.registrationCloseDate || DEFAULT_PROGRAM_DATES.laxmiMaxxing.registrationCloseDate
+  );
+  const tickerText = `Upcoming batch starts on ${batchStart}`;
 
   const handleTestimonialClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -33,6 +93,27 @@ export default function LaxmiMaxxingPage() {
       />
 
       <div className={styles.page}>
+        <div className={cn("ticker")} role="marquee" aria-label={tickerText}>
+          <div className={cn("ticker-track")}>
+            {[0, 1].map((groupIndex) => (
+              <div
+                className={cn("ticker-group")}
+                key={groupIndex}
+                aria-hidden={groupIndex === 1 ? true : undefined}
+              >
+                {[0, 1, 2, 3].map((itemIndex) => (
+                  <span className={cn("ticker-item")} key={itemIndex}>
+                    {tickerText}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className={cn("regNotice")}>
+          Register closes on <strong>{registrationClose}</strong>
+        </div>
+
         <header className={cn("site-head")} id="top">
           <a className={cn("brand-lockup")} href="#top" aria-label="Laxmi Maxxing — back to top">
             <img
@@ -249,35 +330,14 @@ export default function LaxmiMaxxingPage() {
                     notice your patterns and choose your next steps more consciously.
                   </p>
                 </div>
-                <div className={cn("journey-points")}>
-                  <div className={cn("journey-point")}>
-                    <span className={cn("check")} aria-hidden="true"></span>
-                    <div>
-                      <strong>Gratitude practices</strong>
-                      <small>Notice what you already have.</small>
+                <div className={cn("inclusion-grid")}>
+                  {INCLUSIONS.map((item) => (
+                    <div className={cn("inclusion")} key={item.title}>
+                      <span className={cn("inclusion-num")}>{item.num}</span>
+                      <strong>{item.title}</strong>
+                      <small>{item.description}</small>
                     </div>
-                  </div>
-                  <div className={cn("journey-point")}>
-                    <span className={cn("check")} aria-hidden="true"></span>
-                    <div>
-                      <strong>Money mindset reflection</strong>
-                      <small>Question old stories and assumptions.</small>
-                    </div>
-                  </div>
-                  <div className={cn("journey-point")}>
-                    <span className={cn("check")} aria-hidden="true"></span>
-                    <div>
-                      <strong>Daily intention</strong>
-                      <small>Be clearer about what matters to you.</small>
-                    </div>
-                  </div>
-                  <div className={cn("journey-point")}>
-                    <span className={cn("check")} aria-hidden="true"></span>
-                    <div>
-                      <strong>Action with awareness</strong>
-                      <small>Bring your intentions into everyday choices.</small>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
               <div className={cn("center-cta")}>
