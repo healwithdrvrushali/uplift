@@ -25,7 +25,7 @@ export const DEFAULT_PROGRAM_DATES: ProgramDatesMap = {
   },
 };
 
-/** Formats an ISO date (YYYY-MM-DD) as e.g. "21st January". */
+/** Formats an ISO date (YYYY-MM-DD) as e.g. "21st January 2027". */
 export function formatDayMonth(isoDate: string): string {
   if (!isoDate) return "";
   const date = new Date(`${isoDate}T00:00:00`);
@@ -33,7 +33,7 @@ export function formatDayMonth(isoDate: string): string {
 
   const day = date.getDate();
   const month = date.toLocaleString("en-IN", { month: "long" });
-  return `${day}${getOrdinalSuffix(day)} ${month}`;
+  return `${day}${getOrdinalSuffix(day)} ${month} ${date.getFullYear()}`;
 }
 
 function getOrdinalSuffix(day: number): string {
