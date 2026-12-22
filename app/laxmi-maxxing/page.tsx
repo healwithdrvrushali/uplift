@@ -26,7 +26,7 @@ const INCLUSIONS = [
   {
     num: "02",
     title: "Replay on request",
-    description: "Miss a session? Get the replay during that 2-day duration.",
+    description: "Miss a session? Get the replay during that 21-days duration.",
   },
   {
     num: "03",
