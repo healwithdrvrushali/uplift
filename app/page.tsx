@@ -143,10 +143,6 @@ export default function MainHomePage() {
           0%, 100% { opacity: 1; transform: scale(1); }
           50% { opacity: 0.6; transform: scale(1.3); }
         }
-        @keyframes marqueeScroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
         .shimmer-gold {
           background: linear-gradient(90deg, #c8963e 0%, #e8c170 30%, #c8963e 50%, #e8c170 70%, #c8963e 100%);
           background-size: 200% auto;
@@ -178,14 +174,6 @@ export default function MainHomePage() {
         .play-pulse {
           animation: playPulse 2s ease-in-out infinite;
         }
-        .marquee-container {
-          overflow: hidden;
-          white-space: nowrap;
-        }
-        .marquee-content {
-          display: inline-block;
-          animation: marqueeScroll 45s linear infinite;
-        }
       `}</style>
 
       <div
@@ -201,41 +189,6 @@ export default function MainHomePage() {
           className="fixed inset-0 w-full h-full pointer-events-none"
           style={{ zIndex: 0 }}
         />
-
-        {/* MARQUEE STRIP AT TOP */}
-        <div
-          className="w-full py-1.5 relative z-10"
-          style={{ background: "#4a2060" }}
-        >
-          <div className="marquee-container">
-            <div className="marquee-content">
-              <span
-                style={{
-                  fontFamily: "'Outfit', sans-serif",
-                  fontWeight: 400,
-                  fontSize: "0.65rem",
-                  color: "#c8963e",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                }}
-              >
-                India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Outfit', sans-serif",
-                  fontWeight: 400,
-                  fontSize: "0.65rem",
-                  color: "#c8963e",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                }}
-              >
-                India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; India&apos;s No 1 Happiness Coach &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-              </span>
-            </div>
-          </div>
-        </div>
 
         {/* LOGO */}
         <div className="relative z-10 flex justify-center pt-4 sm:pt-6">
