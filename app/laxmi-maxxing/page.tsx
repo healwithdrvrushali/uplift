@@ -26,7 +26,7 @@ const INCLUSIONS = [
   {
     num: "02",
     title: "Replay on request",
-    description: "Miss a session? Get the replay whenever you request it.",
+    description: "Miss a session? Get the replay during that 2-day duration.",
   },
   {
     num: "03",
@@ -111,7 +111,7 @@ export default function LaxmiMaxxingPage() {
           </div>
         </div>
         <div className={cn("regNotice")}>
-          Register closes on <strong>{registrationClose}</strong>
+          Registration closes on <strong>{registrationClose}</strong>
         </div>
 
         <header className={cn("site-head")} id="top">
@@ -414,7 +414,7 @@ export default function LaxmiMaxxingPage() {
               <div className={cn("doctor-grid")}>
                 <div className={cn("doctor-photo")}>
                   <img
-                    src="/dr-vrushali-saraswat.png"
+                    src="/dr-vrushali-saraswat.webp"
                     alt="Dr. Vrushali Saraswat wearing a yellow saree"
                   />
                 </div>
