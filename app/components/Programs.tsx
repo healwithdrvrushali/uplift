@@ -165,27 +165,6 @@ const Programs = () => {
                     background: `linear-gradient(180deg, transparent 50%, ${program.color}33 80%, ${program.color}55 100%)`,
                   }}
                 />
-                {/* Program Number Badge */}
-                <div
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center"
-                  style={{
-                    background: "rgba(255,255,255,0.92)",
-                    backdropFilter: "blur(8px)",
-                    border: `2px solid ${program.color}`,
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontWeight: 800,
-                      fontSize: "0.75rem",
-                      color: program.color,
-                    }}
-                  >
-                    {program.id}
-                  </span>
-                </div>
               </div>
 
               {/* Content */}
