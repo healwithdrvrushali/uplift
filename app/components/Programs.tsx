@@ -25,13 +25,13 @@ const programs = [
   },
   {
     id: 3,
-    title: "Happiness Reset",
-    subtitle: "Rewire Your Mind For Joy",
+    title: "HBR Live",
+    subtitle: "A 1-Day Live Event With The Happiness Coach",
     description:
-      "A powerful program that helps you break free from negative thought patterns, cultivate genuine happiness, and create lasting emotional well-being through proven neuroscience-backed techniques.",
-    image: "/happinessreset.jpeg",
+      "A power-packed 1-day live event with Dr. Vrushali Saraswat to help you build emotional resilience, shift your mindset, and take away simple practices you can apply right away.",
+    image: "/HBR%20Live%20Happiness%20Coach%20Banner.png",
     color: "#6B3A8A",
-    highlights: ["Positive Mindset", "Emotional Balance", "Lasting Joy"],
+    highlights: ["1-Day Event", "Live With The Happiness Coach", "Practical Takeaways"],
   },
   {
     id: 4,
@@ -124,6 +124,9 @@ const Programs = () => {
                 }
                 if (program.title === "Uplift") {
                   window.location.href = "/optin";
+                }
+                if (program.title === "HBR Live") {
+                  window.open("https://rzp.io/rzp/npLjMlx", "_blank", "noopener,noreferrer");
                 }
               }}
               onMouseEnter={() => setHoveredId(program.id)}
