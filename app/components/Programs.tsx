@@ -5,6 +5,16 @@ import { useState } from "react";
 const programs = [
   {
     id: 1,
+    title: "Laxmi Maxxing",
+    subtitle: "A Golden Wealth Reset",
+    description:
+      "A 21-day gratitude and money mindset journey to help you notice the stories you tell yourself about money, make room for abundance, and turn intention into aligned action.",
+    image: "/Laxmi%20Maxxing_%20A%20Golden%20Wealth%20Reset.png",
+    color: "#702044",
+    highlights: ["Gratitude Practices", "Money Mindset", "21-Day Reset"],
+  },
+  {
+    id: 2,
     title: "Uplift",
     subtitle: "Transform Your Life From Within",
     description:
@@ -14,7 +24,7 @@ const programs = [
     highlights: ["Overcome Burnout", "Emotional Resilience", "Inner Freedom"],
   },
   {
-    id: 2,
+    id: 3,
     title: "Happiness Reset",
     subtitle: "Rewire Your Mind For Joy",
     description:
@@ -24,7 +34,7 @@ const programs = [
     highlights: ["Positive Mindset", "Emotional Balance", "Lasting Joy"],
   },
   {
-    id: 3,
+    id: 4,
     title: "Life By Design",
     subtitle: "Architect Your Dream Reality",
     description:
@@ -32,16 +42,6 @@ const programs = [
     image: "/LIFEBYDESIGN.png",
     color: "#4a2060",
     highlights: ["Clear Vision", "Purposeful Living", "Goal Mastery"],
-  },
-  {
-    id: 4,
-    title: "Beyond CGPA",
-    subtitle: "Success Beyond Academics",
-    description:
-      "Designed for students and young professionals who want to discover their true potential beyond grades. Learn emotional intelligence, life skills, and build confidence to thrive in the real world.",
-    image: "/bryondcgpa.jpeg",
-    color: "#c8963e",
-    highlights: ["Self Discovery", "Life Skills", "Confidence Building"],
   },
 ];
 
@@ -119,8 +119,11 @@ const Programs = () => {
               key={program.id}
               className="group relative rounded-xl overflow-hidden cursor-pointer"
               onClick={() => {
+                if (program.title === "Laxmi Maxxing") {
+                  window.location.href = "/laxmi-maxxing";
+                }
                 if (program.title === "Uplift") {
-                  window.location.href = "/home";
+                  window.location.href = "/optin";
                 }
               }}
               onMouseEnter={() => setHoveredId(program.id)}
