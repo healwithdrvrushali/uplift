@@ -414,7 +414,7 @@ export default function LaxmiMaxxingPage() {
               <div className={cn("doctor-grid")}>
                 <div className={cn("doctor-photo")}>
                   <img
-                    src="/dr-vrushali-saraswat.webp"
+                    src="/dr-vrushali-saraswat.png"
                     alt="Dr. Vrushali Saraswat wearing a yellow saree"
                   />
                 </div>
