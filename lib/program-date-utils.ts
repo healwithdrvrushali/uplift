@@ -16,8 +16,8 @@ export const PROGRAM_NAMES: Record<ProgramKey, string> = {
 
 export const DEFAULT_PROGRAM_DATES: ProgramDatesMap = {
   laxmiMaxxing: {
-    eventDate: "2027-01-21",
-    registrationCloseDate: "2027-01-10",
+    eventDate: "2027-02-01",
+    registrationCloseDate: "2027-01-20",
   },
   hbrLive: {
     eventDate: "",
