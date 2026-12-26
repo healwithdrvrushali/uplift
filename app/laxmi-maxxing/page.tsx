@@ -48,8 +48,8 @@ location: "Bhilai",
   },
   {
     quote: `Thanks, Ma’am, for sharing today's session replay. आप जिस भाव से पैसा देते हैं, उसी भाव से पैसा आपके पास लौटकर आता है। Grateful for the opportunity to reconnect and learn that how we choose to live is our choice, while death is the ultimate truth. Our vibrations shape our emotions, and emotions are energy in motion. A beautiful realisation about the connection between our mind and health. ❤️`,
-name: "Bharat Shewal",
-location: "Nagpur",
+name: "Bharat Shewale",
+location: "Nashik",
   },
   {
     quote: "Today's session was 150 minutes of bliss. I've done this many times, yet this group gave me a completely new perspective on money. Thank you so much!",
