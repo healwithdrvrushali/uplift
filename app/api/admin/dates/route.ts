@@ -19,7 +19,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  let body: { program?: unknown; eventDate?: unknown; registrationCloseDate?: unknown };
+  let body: {
+    program?: unknown;
+    eventDate?: unknown;
+    registrationCloseDate?: unknown;
+    eventTiming?: unknown;
+    eventLocation?: unknown;
+  };
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -34,6 +40,8 @@ export async function POST(request: NextRequest) {
   const eventDate = typeof body.eventDate === "string" ? body.eventDate.trim() : "";
   const registrationCloseDate =
     typeof body.registrationCloseDate === "string" ? body.registrationCloseDate.trim() : "";
+  const eventTiming = typeof body.eventTiming === "string" ? body.eventTiming.trim() : "";
+  const eventLocation = typeof body.eventLocation === "string" ? body.eventLocation.trim() : "";
 
   if (!DATE_PATTERN.test(eventDate) || !DATE_PATTERN.test(registrationCloseDate)) {
     return NextResponse.json(
@@ -42,6 +50,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const saved = await saveProgramDates(program, { eventDate, registrationCloseDate });
+  if (program === "hbrLive" && (!eventTiming || !eventLocation)) {
+    return NextResponse.json(
+      { error: "Please enter both the event timing and the event location." },
+      { status: 400 }
+    );
+  }
+
+  const saved = await saveProgramDates(program, {
+    eventDate,
+    registrationCloseDate,
+    eventTiming,
+    eventLocation,
+  });
   return NextResponse.json(saved, { headers: { "Cache-Control": "no-store" } });
 }
