@@ -3,6 +3,8 @@ export type ProgramKey = "laxmiMaxxing" | "hbrLive";
 export interface ProgramDates {
   eventDate: string;
   registrationCloseDate: string;
+  eventTiming?: string;
+  eventLocation?: string;
 }
 
 export type ProgramDatesMap = Record<ProgramKey, ProgramDates>;
@@ -20,8 +22,10 @@ export const DEFAULT_PROGRAM_DATES: ProgramDatesMap = {
     registrationCloseDate: "2027-01-20",
   },
   hbrLive: {
-    eventDate: "",
+    eventDate: "2027-01-08",
     registrationCloseDate: "",
+    eventTiming: "9:30 AM – 5:00 PM",
+    eventLocation: "The Surya Hotel, New Delhi",
   },
 };
 
