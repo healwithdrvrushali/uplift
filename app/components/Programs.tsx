@@ -123,10 +123,10 @@ const Programs = () => {
                   window.location.href = "/laxmi-maxxing";
                 }
                 if (program.title === "Uplift") {
-                  window.location.href = "/optin";
+                  window.location.href = "/vsl";
                 }
                 if (program.title === "HBR Live") {
-                  window.open("https://rzp.io/rzp/npLjMlx", "_blank", "noopener,noreferrer");
+                  window.location.href = "/hbr-live";
                 }
               }}
               onMouseEnter={() => setHoveredId(program.id)}
