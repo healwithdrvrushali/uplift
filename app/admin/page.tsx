@@ -29,7 +29,12 @@ export default function AdminPage() {
 
   const [dates, setDates] = useState<ProgramDatesMap>(DEFAULT_PROGRAM_DATES);
   const [selectedProgram, setSelectedProgram] = useState<ProgramKey | null>(null);
-  const [formDates, setFormDates] = useState({ eventDate: "", registrationCloseDate: "" });
+  const [formDates, setFormDates] = useState({
+    eventDate: "",
+    registrationCloseDate: "",
+    eventTiming: "",
+    eventLocation: "",
+  });
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [saveSuccess, setSaveSuccess] = useState("");
@@ -109,6 +114,8 @@ export default function AdminPage() {
     setFormDates({
       eventDate: source.eventDate,
       registrationCloseDate: source.registrationCloseDate,
+      eventTiming: source.eventTiming ?? "",
+      eventLocation: source.eventLocation ?? "",
     });
     setSaveError("");
     setSaveSuccess("");
@@ -121,6 +128,10 @@ export default function AdminPage() {
     setSaveSuccess("");
     if (!formDates.eventDate || !formDates.registrationCloseDate) {
       setSaveError("Please choose both the event date and the registration close date.");
+      return;
+    }
+    if (selectedProgram === "hbrLive" && (!formDates.eventTiming.trim() || !formDates.eventLocation.trim())) {
+      setSaveError("Please enter both the event timing and the event location.");
       return;
     }
     setSaving(true);
@@ -337,6 +348,41 @@ export default function AdminPage() {
                     </div>
                   </div>
 
+                  {selectedProgram === "hbrLive" ? (
+                    <div className="admin-dates-grid" style={{ marginTop: "16px" }}>
+                      <div>
+                        <label className="admin-label" htmlFor="event-timing">
+                          Event timing
+                        </label>
+                        <input
+                          id="event-timing"
+                          className="admin-input"
+                          type="text"
+                          value={formDates.eventTiming}
+                          onChange={(e) =>
+                            setFormDates((current) => ({ ...current, eventTiming: e.target.value }))
+                          }
+                          placeholder="e.g. 9:30 AM – 5:00 PM"
+                        />
+                      </div>
+                      <div>
+                        <label className="admin-label" htmlFor="event-location">
+                          Event location
+                        </label>
+                        <input
+                          id="event-location"
+                          className="admin-input"
+                          type="text"
+                          value={formDates.eventLocation}
+                          onChange={(e) =>
+                            setFormDates((current) => ({ ...current, eventLocation: e.target.value }))
+                          }
+                          placeholder="e.g. The Surya Hotel, New Delhi"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+
                   {selectedDates ? (
                     <p className="admin-current">
                       Currently shown on the page:{" "}
@@ -345,7 +391,7 @@ export default function AdminPage() {
                           ? formatDayMonth(selectedDates.eventDate)
                           : "Not set"}
                       </strong>{" "}
-                      · Register closes{" "}
+                      · Registration closes{" "}
                       <strong>
                         {selectedDates.registrationCloseDate
                           ? formatDayMonth(selectedDates.registrationCloseDate)
